@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: relay-mini-helpdesk
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: {name: relay-helpdesk-db, property: connectionString}
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase: {name: relay-helpdesk-db, property: user}
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase: {name: relay-helpdesk-db, property: password}
+      - key: HELPDESK_KEY
+        generateValue: true
+      - key: HELPDESK_ADMIN_PASSWORD
+        generateValue: true
+databases:
+  - name: relay-helpdesk-db
+    plan: free
+    ipAllowList: []
